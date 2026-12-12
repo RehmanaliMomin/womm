@@ -29,13 +29,20 @@ checksum:
 changelog:
   sort: asc
 
-brews:
+homebrew_casks:
   - name: womm
+    binaries:
+      - womm
     repository:
       owner: RehmanaliMomin
       name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     homepage: https://github.com/RehmanaliMomin/womm
     description: Works On My Machine - find what your project silently depends on and generate a devcontainer
-    license: MIT
-    test: |
-      system "#{bin}/womm", "version"
+    hooks:
+      post:
+        # the binaries are not signed/notarized: drop macOS quarantine
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/womm"]
+          end
