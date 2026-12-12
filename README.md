@@ -29,12 +29,16 @@ records a `womm.json` spec that `womm doctor` checks teammates' machines against
 ## Install
 
 ```sh
+brew install RehmanaliMomin/tap/womm
+```
+
+Or download a binary for macOS, Linux or Windows from [Releases](https://github.com/RehmanaliMomin/womm/releases), or use Go:
+
+```sh
 go install github.com/RehmanaliMomin/womm/cmd/womm@latest
 ```
 
-A single static binary (no cgo) for macOS, Linux and Windows. There are no
-releases yet. A GoReleaser config with a Homebrew tap entry is ready for when
-there are.
+A single static binary (no cgo).
 
 ## Usage
 
