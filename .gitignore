@@ -1,0 +1,10 @@
+/womm
+/dist/
+*.test
+*.out
+coverage.*
+.DS_Store
+# local env files in this repo itself (fixtures under testdata/ are intentional)
+/.env
+/.env.*
+!/.env.example

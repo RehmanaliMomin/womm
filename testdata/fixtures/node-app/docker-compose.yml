@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+  db:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+  cache:
+    image: redis:7
